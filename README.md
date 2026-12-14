@@ -82,6 +82,25 @@ These cannot be safely bundled into the import (a Sidebery settings-import repla
 
 Move your mouse off the sidebar and it collapses to a favicon rail; hover and it slides out with titles.
 
+### 6. Optional: "Close tabs above / below / other tabs" in the right-click menu
+
+Sidebery has these three actions built in, but its default tab menu leaves them out. Two ways to add them:
+
+**Option A, import (fresh or default menu):**
+
+1. Sidebery -> Settings -> **Help** -> **Import addon data**.
+2. Choose `sidebery/onyxfox-menu.sidebery.json`.
+3. Only **Menu** will be selectable. Leave it checked and confirm.
+
+This **replaces your whole context-menu layout** with Sidebery's default tab menu plus a new group above **Close**: Close tabs above, Close tabs below, Close other tabs. If you already customized any Sidebery menu, use Option B instead.
+
+**Option B, add by hand (keeps your own menu):**
+
+1. Sidebery -> Settings -> **Menu editor** -> **Tabs**.
+2. Drag **Close tabs above**, **Close tabs below** and **Close other tabs** from the available list into the menu, next to **Close**.
+
+Two more ways to reach the same actions: keyboard shortcuts (Settings -> **Keybindings**, search "Close tabs above/below/other tabs (in current panel)"), and a toggle for hidden items (see Troubleshooting).
+
 ## Uninstall
 
 ```sh
@@ -133,6 +152,8 @@ Sidebery also renames internal CSS classes between versions occasionally. If tit
 - **Titles still show in the collapsed rail:** confirm the Sidebery CSS is applied (step 3) and the rail is actually narrow (44px). If your rail is wider, raise the breakpoint.
 - **Installer cannot find my profile:** pass it explicitly with `./install.sh --profile "/path/to/profile"` (`-ProfilePath "..."` on Windows). Profile paths are listed in `about:profiles`.
 - **Custom chrome not loading at all:** check that `toolkit.legacyUserProfileCustomizations.stylesheets` is `true` in about:config.
+- **A "Close tabs ..." item is missing from the right-click menu:** that is Sidebery's own rule, not a bug. The item is hidden when it would do nothing: any of them on a pinned tab, "above" on the first tab of a panel, "below" on the last, "other" when it is the only tab. Right-click a normal tab in the middle of a panel to see all three. To show them greyed out instead, turn on Settings -> **Menu** -> **Render inactive options**.
+- **Menu import changed my other menus:** the import replaces Sidebery's whole `contextMenu` setting. Re-import your own backup (Menu ticked) or re-add your items in the Menu editor.
 
 ## Credits
 
